@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 Anime Elite Boost</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== GENERAL ===== */
+body{
+    margin:0;
+    font-family:Inter,sans-serif;
+    background:#020617;
+    color:#e2e8f0;
+    overflow-x:hidden;
+    cursor:crosshair;
+}
+
+/* ===== PARTICULES ===== */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+/* ===== TITRES ===== */
+h1,h2,h3{
+    font-family:Orbitron;
+    letter-spacing:2px;
+}
+
+header{
+    text-align:center;
+    padding:120px 20px 90px;
+}
+
+h1{
+    font-size:64px;
+    background:linear-gradient(90deg,#a855f7,#22d3ee,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 30px rgba(168,85,247,0.8);
+}
+
+.subtitle{
+    color:#94a3b8;
+    font-size:20px;
+}
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+}
+
+.card{
+    padding:35px;
+    border-radius:22px;
+    background:rgba(15,23,42,0.6);
+    border:1px solid rgba(168,85,247,0.3);
+    backdrop-filter:blur(10px);
+    transition:.4s;
+    box-shadow:0 0 25px rgba(168,85,247,0.15);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 50px rgba(168,85,247,0.45);
+}
+
+/* ===== COMPTEUR ===== */
+.counter{
+    font-size:56px;
+    font-family:Orbitron;
+    text-align:center;
+    margin-top:25px;
+    background:linear-gradient(90deg,#22d3ee,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ===== CTA ===== */
+.cta{
+    text-align:center;
+    padding:110px 20px;
+}
+
+button{
+    padding:20px 46px;
+    border:none;
+    border-radius:999px;
+    font-family:Orbitron;
+    font-weight:700;
+    font-size:16px;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(90deg,#a855f7,#22d3ee);
+    box-shadow:0 0 25px rgba(168,85,247,0.6);
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.07);
+    box-shadow:0 0 60px rgba(34,211,238,1);
+}
+
+footer{
+    text-align:center;
+    padding:45px;
+    color:#64748b;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <h1>ANIME BOOST</h1>
+    <p class="subtitle">Counter-Strike 2 • Elite Service • Neon Performance</p>
+</header>
+
+<section>
+    <h2>🎯 Services</h2>
+    <div class="cards">
+        <div class="card"><h3>Boosting complet</h3><p>Progression rapide vers ton objectif avec stratégie optimisée.</p></div>
+        <div class="card"><h3>Duo Boost</h3><p>Joue avec moi pour monter tout en progressant réellement.</p></div>
+        <div class="card"><h3>Coaching</h3><p>Analyse aim, map control, utilitaires et décisions clés.</p></div>
+    </div>
+</section>
+
+<section>
+    <h2 style="text-align:center">🎮 Joueurs déjà boostés</h2>
+    <div class="counter" id="count">0</div>
+</section>
+
+<div class="cta">
+    <h2>📩 Passe au niveau supérieur</h2>
+    <p>Contacte-moi sur Discord et règle ton boost directement :</p>
+
+    <!-- Discord Button -->
+    <button onclick="navigator.clipboard.writeText('TON_DISCORD');alert('Discord copié !');">
+        Copier mon Discord
+    </button>
+
+    <!-- PayPal Button -->
+    <form action="https://www.paypal.com/donate" method="post" target="_blank" style="margin-top:25px;">
+        <!-- Remplace "YOUR_PAYPAL_ID" par ton identifiant PayPal -->
+        <input type="hidden" name="business" value="YOUR_PAYPAL_ID" />
+        <input type="hidden" name="currency_code" value="EUR" />
+        <input type="hidden" name="item_name" value="CS2 Boosting Service" />
+        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" 
+               border="0" name="submit" title="PayPal - The safer, easier way to pay online!" 
+               alt="PayPal - The safer, easier way to pay online!">
+    </form>
+</div>
+
+<footer>
+Anime Boost Service • Design Esport Neon
+</footer>
+
+<script>
+/* ===== COMPTEUR ANIMÉ ===== */
+let c=0;
+let target=128; // nombre de joueurs boostés, change si besoin
+let el=document.getElementById("count");
+let i=setInterval(()=>{
+    c+=Math.ceil(target/60);
+    if(c>=target){c=target;clearInterval(i);}
+    el.textContent=c;
+},40);
+
+/* ===== PARTICULES ===== */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<90;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+1,
+        dx:(Math.random()-.5)*.4,
+        dy:(Math.random()-.5)*.4
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#a855f7";
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+        p.x+=p.dx;
+        p.y+=p.dy;
+        if(p.x<0||p.x>canvas.width)p.dx*=-1;
+        if(p.y<0||p.y>canvas.height)p.dy*=-1;
+    });
+    requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
